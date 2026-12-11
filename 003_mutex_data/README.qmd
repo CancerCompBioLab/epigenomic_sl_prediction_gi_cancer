@@ -1,0 +1,49 @@
+---
+title: "README"
+format: html
+editor: visual
+---
+
+## Scripts description
+
+This file provides a brief overview of the function of each script in the repository.
+
+#### 03_001_preparing_mutex.R
+
+-   Combines all complete (with NAs) TCGA binary matrices into a list, with the same structure (patients / genes).
+
+-   Combines all clean (without NAs) TCGA binary matrices into a list.
+
+-   Creates combinations_mutex table with all possible combinations of omics to be tested, both for OMICS and PATHWAY analyses.
+
+-   Creates possible_pairs table with all possible pairs to be tested, both for OMICS and PATHWAY analyses.
+
+-   Outputs:
+
+    -   003_mutex_data/CT/all_clean_matrices_CT.rds
+    -   003_mutex_data/CT/all_complete_matrices_CT.rds
+    -   003_mutex_data/CT/all_probability_matrices_CT.rds
+    -   003_mutex_data/CT/complete_matrices/complete_matrices_CT_COMPARISON.parquet
+    -   003_mutex_data/CT/possible-pairs_CT.parquet
+    -   003_mutex_data/CT/possible-pairs_CT.tsv
+    -   003_mutex_data/CT/possible-pairs_CT_path.parquet
+    -   003_mutex_data/CT/possible-pairs_CT_path.tsv
+    -   003_mutex_data/mutex_combinations.rds
+    -   003_mutex_data/mutex_combinations_path.rds
+
+#### 03_002_running_mutex.R
+
+-   Runs MutEx OMICS analysis over all possible combinations in TCGA data.
+
+-   Outputs (Chunks here refer to groups of comparisons (5 comparisons, up to 29 chunks))
+
+    -   003_mutex_data/CT/mutex_chunks/mutex_pvals_SET_CHUNK_CT/Chunk=1
+
+#### 03_003_merge_raw_pvals.R
+
+-   Takes all mutex pvals, binds the columns, and divides by row, for both OMICS and PATHWAY analyses.
+
+-   Outputs (SubChunks here refer to rows)
+
+    -   003_mutex_data/CT/mutex_chunks/mutex_pvals_SET_CT/all_pvals.tsv
+    -   003_mutex_data/CT/mutex_chunks/mutex_pvals_SET_CT/SubChunk=1

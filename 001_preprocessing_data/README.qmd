@@ -1,0 +1,125 @@
+---
+title: "README"
+format: html
+editor: visual
+---
+
+## Scripts description
+
+This file provides a brief overview of the function of each script in the repository.
+
+#### 01_000_cpg_annotation.R
+
+-   Downloads the lists of probes and their annotation for 450k and 27k platforms from https://github.com/zhou-lab/InfiniumAnnotationData/tree/main/Anno.
+
+-   Retrieves and stores information regarding each gene's canonical transcripts using BioMart.
+
+-   Retrieves and stores a table containing the cross-reactive (non-specific) probes from https://github.com/sirselim/illumina450k_filtering/tree/master.
+
+-   Retrieves and stores a table containing the list of cpgs that are actually SNPs from https://www.tandfonline.com/doi/full/10.4161/epi.23470.
+
+-   Merges the 450k + 27k probe files, removes the 27k probes that appear twice with non-matching details (keeping the updated 450k version). Adds information on whether the cpg is associated to the canonical transcript, if it is cross-reactive, or if it is a SNP.
+
+-   Outputs:
+
+    -   001_preprocessed_data/Probes/HM450.hg38.manifest.gencode.v36.tsv
+    -   001_preprocessed_data/Probes/HM27.hg38.manifest.gencode.v36.tsv
+    -   001_preprocessed_data/Probes/transcript_info_biomart_june24.tsv
+    -   001_preprocessed_data/Probes/48639-non-specific-probes-Illumina450k.csv
+    -   001_preprocessed_data/Probes/cpgSNPs.txt
+    -   001_preprocessed_data/Probes/non_matching_cpgs.tsv
+    -   001_preprocessed_data/Probes/annotated_CpGs.tsv
+
+#### 01_001_exp_preprocessing.R
+
+-   Takes transcripts per million (TPM) of protein-coding genes in autosomic chromosomes from normal and primary samples, removes the unexpressed genes, and normalizes them with (log2(.+1)).
+
+-   Takes raw counts of protein-coding genes in autosomic chromosomes from normal and primary samples and removes the unexpressed genes.
+
+-   Builds a table of unique samples and characteristics.
+
+-   Builds a table of unique genes and characteristics.
+
+-   Outputs:
+
+    -   001_preprocessed_data/CT/Expression/expr_rawcounts_primary_CT.tsv
+    -   001_preprocessed_data/CT/Expression/expr_rawcounts_normal_CT.tsv
+    -   001_preprocessed_data/CT/Expression/expr_normtpms_primary_CT.tsv
+    -   001_preprocessed_data/CT/Expression/expr_normtpms_normal_CT.tsv
+    -   001_preprocessed_data/CT/Expression/sample_table_CT.tsv
+    -   001_preprocessed_data/CT/Expression/gene_table_CT.tsv
+
+#### 01_002_cnv_preprocessing.R
+
+-   Takes the total number of gene counts ("copy_number") for protein-coding genes on autosomic chromosomes of primary samples and excludes those genes with incomplete data (any samples = NA).
+
+-   Classifies counts into loss events (-1) if counts are under 2, gain events (+1) if over 2, and no events (0) if = 2.
+
+-   Builds a table of unique samples and characteristics.
+
+-   Builds a table of unique genes and characteristics
+
+-   Outputs:
+
+    -   001_preprocessed_data/CT/CNV/cnv_total_copy_number_CT.tsv
+    -   001_preprocessed_data/CT/CNV/cnv_total_copy_number_classification_CT.tsv
+    -   001_preprocessed_data/CT/CNV/sample_table_CT.tsv
+    -   001_preprocessed_data/CT/CNV/gene_table_CT.tsv
+    -   001_preprocessed_data/CT/CNV/heatmap_copy-number_chr-num_CT.png
+
+#### 01_003_mut_preprocessing.R
+
+-   Processes somatic non-synonymous maf variants of protein coding genes in autosomic chromosomes from primary samples with createOncoMatrix.
+
+-   Builds a table of unique samples and characteristics
+
+-   Builds a table of unique genes and characteristics
+
+-   Outputs:
+
+    -   001_preprocessed_data/CT/Mutations/snv_oncomatrix\_\_CT.tsv
+    -   001_preprocessed_data/CT/Mutations/snv_string_oncomatrix_CT.tsv
+    -   001_preprocessed_data/CT/Mutations/oncoplot_CT.png
+    -   001_preprocessed_data/CT/Mutations/sample_table_CT.tsv
+    -   001_preprocessed_data/CT/Mutations/gene_table_CT.tsv
+
+#### 01_004_met_preprocessing.R
+
+-   Takes beta values from array 450k for both primary and normal samples.
+
+-   Imputes missing values with impute.knn for both primary and normal samples.
+
+-   Transforms imputed beta values into M values for both primary and normal samples.
+
+-   Takes raw counts of protein-coding genes in autosomic chromosomes from normal and primary samples and removes the unexpressed genes.
+
+-   Calculates DMA by comparing the number of samples that have b values higher / lower than 0.3.
+
+-   Calculates eQTM between transformed tpms and m values.
+
+-   Builds a table of unique samples and characteristics
+
+-   Builds a table of unique genes and characteristics
+
+-   Outputs:
+
+    -   001_preprocessed_data/CT/Methylation/met_rawB_primary_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_impB_primary_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_impM_primary_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_rawB_normal_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_impB_normal_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_impM_normal_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/met_pairs_annotated_CT.tsv
+    -   001_preprocessed_data/CT/Methylation/sample_table_CT.rds
+    -   001_preprocessed_data/CT/Methylation/gene_table_CT.rds
+
+#### **01_005_merging_sample_tables.R**
+
+-   Merges the table of unique samples and characteristics
+
+-   Merges the table of unique genes and characteristics
+
+-   Outputs:
+
+    -   001_preprocessed_data/CT/main_gene_table_CT.tsv
+    -   001_preprocessed_data/CT/main_sample_table_CT.tsv

@@ -1,0 +1,80 @@
+---
+title: "README"
+format: html
+editor: visual
+---
+
+## Scripts description
+
+This file provides a brief overview of the function of each script in the repository.
+
+#### 02_001_exp_input.R
+
+-   Retrieves previously generated files with normalized TPMs and copy-number (allele) counts are retrieved for primary samples. Calculates baseline expression and uses it to categorize events into overexpression or underexpression.
+
+-   Checks direction of expression across copy number categories by plotting the CNV categorization against the expression of each gene and each patient and comparing them between groups (-1, 0, 1).
+
+-   Outputs:
+
+    -   002_input_data/CT/Expression/exp_input_under_CT.tsv
+    -   002_input_data/CT/Expression/exp_input_over_CT.tsv
+    -   002_input_data/CT/main_sample_table_CT.tsv
+    -   002_input_data/CT/main_gene_table_CT.tsv
+    -   002_input_data/CT/boxplot_exp_cnv_CT.tsv
+
+#### 02_002_cnv_input.R
+
+-   Retrieves previously processed files and divides events into gain or loss matrices according to retrieved category.
+
+-   Outputs:
+
+    -   002_input_data/CT/Expression/cnv_input_gain_CT.tsv
+    -   002_input_data/CT/Expression/cnv_input_loss_CT.tsv
+    -   002_input_data/CT/main_gene_table_CT.tsv
+    -   002_input_data/CT/boxplot_exp_cnv_CT.tsv
+
+#### 02_003_mut_input.R
+
+-   Retrieves previously processed oncomatrix and considers an event if there is any variant (!=0).
+
+-   Outputs:
+
+    -   002_input_data/CT_MSK/Mutations/snv_input_gain_CT.tsv
+    -   002_input_data/CT/main_gene_table_CT.tsv
+    -   002_input_data/CT/boxplot_exp_cnv_CT.tsv
+
+#### 02_004_met_input.R
+
+-   Retrieves previously processed methylation data and defines a regulation pattern for genes that have significant DMR and eQTM CpGs.
+
+-   Binarizes methylation data for each gene based on its regulatory pattern, using the beta values of the gene-associated CpG sites.
+
+-   Outputs:
+
+    -   002_input_data/CT/Methylation/met_input_CT.tsv
+    -   002_input_data/CT/Methylation/met_pair_analysis_CT.tsv
+    -   002_input_data/CT/main_sample_table_CT.tsv
+    -   002_input_data/CT/main_gene_table_CT.tsv
+
+#### 02_005_combining_inputs.R
+
+-   Merges all the input data from the previous scripts into a single data frame, keeping the same gene and sample structure (adding NAs if a gene is not present in a specific data type).
+
+-   Outputs:
+
+    -   003_mutex_data/CT/mutex_patient_upset_plot_CT.tsv
+    -   003_mutex_data/CT/mutex_multi_patient_upset_plot_CT.tsv
+    -   003_mutex_data/CT/mutex_gene_upset_plot_CT.tsv
+    -   003_mutex_data/CT/mutex_multi_gene_upset_plot_CT.tsv
+    -   003_mutex_data/CT/mutex_gene_variability_upset_plot_CT.tsv
+    -   002_input_data/CT/heatmap_patient_availability_CT.tsv
+    -   002_input_data/CT/main_sample_table_CT.tsv
+    -   002_input_data/CT/main_gene_table_CT.tsv
+    -   002_input_data/CT/met_complete_bm_CT.tsv
+    -   002_input_data/CT/gain_complete_bm_CT.tsv
+    -   002_input_data/CT/loss_complete_bm_CT.tsv
+    -   002_input_data/CT/over_complete_bm_CT.tsv
+    -   002_input_data/CT/under_complete_bm_CT.tsv
+    -   002_input_data/CT/snv_complete_bm_CT.tsv
+    -   002_input_data/CT/path_over_complete_bm_CT.tsv
+    -   002_input_data/CT/path_under_complete_bm_CT.tsv
