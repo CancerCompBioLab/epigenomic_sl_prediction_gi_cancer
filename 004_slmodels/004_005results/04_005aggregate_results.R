@@ -1,8 +1,7 @@
 ## 0. Setup, libraries, functions ----
 ### ... Paths
 # path <- here::here()
-path <- "/mnt/CCBdata/projects/SynthLeth"
-path_scripts <- file.path(path, "000_scripts/004_slmodels/004_004models")
+"000_scripts/004_slmodels/004_004models")
 
 ### ... Functions
 source(file.path(path_scripts, "04_000functions_04models.R"))
