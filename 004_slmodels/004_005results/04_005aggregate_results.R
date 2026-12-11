@@ -1,7 +1,6 @@
 ## 0. Setup, libraries, functions ----
 ### ... Paths
-# path <- here::here()
-"000_scripts/004_slmodels/004_004models")
+path <- here::here()
 
 ### ... Functions
 source(file.path(path_scripts, "04_000functions_04models.R"))
