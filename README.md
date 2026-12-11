@@ -16,5 +16,10 @@ Input datasets are available from:
 - MSigDB
 Large intermediate files are not distributed.
 
+## Software environment
+Analyses were performed in R 4.5.2 on Ubuntu 24.04 LTS.
+
+A complete record of package versions is provided in sessionInfo.txt.
+
 ## Citation
 If you use this repository, please cite:
